@@ -1,0 +1,555 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block body %}
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        color: #0F1111;
+        background-color: #F3F3F3;
+    }
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+    }
+    #slider {
+        margin-bottom: 20px;
+    }
+    #slider-carousel .carousel-inner .item {
+        height: 400px;
+    }
+    #slider-carousel .carousel-inner .item h1 {
+        font-size: 36px;
+        color: #0F1111;
+        font-weight: 600;
+    }
+    #slider-carousel .carousel-inner .item h1 span {
+        color: #0073aa;
+    }
+    .btn-default.get {
+        background-color: #0073aa;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 4px;
+        font-size: 14px;
+        transition: background-color 0.3s ease;
+    }
+    .btn-default.get:hover {
+        background-color: #005d88;
+    }
+    .girl, .pricing {
+        display: block;
+        margin: 0 auto;
+    }
+    .girl {
+        width: 400px;
+        height: 400px;
+        object-fit: cover;
+    }
+    .pricing {
+        width: 200px;
+        height: 100px;
+        object-fit: contain;
+    }
+    .control-carousel {
+        color: #0073aa;
+        font-size: 24px;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+    .left.control-carousel {
+        left: 10px;
+    }
+    .right.control-carousel {
+        right: 10px;
+    }
+    .left-sidebar h2 {
+        font-size: 18px;
+        color: #0F1111;
+        margin-bottom: 15px;
+        font-weight: 600;
+    }
+    .panel-group .panel {
+        border: none;
+        box-shadow: none;
+        background-color: transparent;
+    }
+    .panel-heading {
+        background-color: #fff;
+        border: 1px solid #EAEDED;
+        border-radius: 4px;
+        margin-bottom: 5px;
+    }
+    .panel-title a {
+        color: #0F1111;
+        font-size: 14px;
+        display: block;
+        padding: 10px;
+        font-weight: 500;
+    }
+    .panel-title a:hover {
+        color: #0073aa;
+    }
+    .badge {
+        background-color: #0073aa;
+        color: #fff;
+        font-size: 12px;
+    }
+    .panel-body {
+        background-color: #fff;
+        color: #0F1111;
+        padding: 10px;
+        border: 1px solid #EAEDED;
+        border-radius: 4px;
+    }
+    .panel-body ul {
+        list-style: none;
+        padding-left: 0;
+    }
+    .panel-body ul li a {
+        color: #0073aa;
+        font-size: 14px;
+    }
+    .panel-body ul li a:hover {
+        color: #005d88;
+    }
+    .brands-name ul {
+        background-color: #fff;
+        border: 1px solid #EAEDED;
+        border-radius: 4px;
+    }
+    .brands-name ul li a {
+        color: #0F1111;
+        font-size: 14px;
+        padding: 10px;
+        border-bottom: 1px solid #EAEDED;
+        display: block;
+    }
+    .brands-name ul li a:hover {
+        color: #0073aa;
+    }
+    .price-range .well {
+        background-color: #fff;
+        border: 1px solid #EAEDED;
+        border-radius: 4px;
+        padding: 20px;
+        text-align: center;
+        color: #0F1111;
+    }
+    .price-range .well b {
+        color: #0F1111;
+        font-size: 14px;
+    }
+    .price-range input[type="text"] {
+        width: 100%;
+        background-color: #fff;
+        border: 1px solid #0073aa;
+        border-radius: 4px;
+        height: 10px;
+        -webkit-appearance: none;
+    }
+    .price-range input[type="text"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 15px;
+        height: 15px;
+        background: #0073aa;
+        cursor: pointer;
+        border-radius: 50%;
+    }
+    .price-range input[type="text"]::-moz-range-thumb {
+        width: 15px;
+        height: 15px;
+        background: #0073aa;
+        cursor: pointer;
+        border-radius: 50%;
+    }
+    .shipping img {
+        width: 250px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 4px;
+    }
+    .features_items h2 {
+        font-size: 24px;
+        color: #0F1111;
+        font-weight: 600;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .product-image-wrapper {
+        background-color: #fff;
+        border: 1px solid #EAEDED;
+        border-radius: 4px;
+        padding: 15px;
+        margin-bottom: 20px;
+        transition: box-shadow 0.3s ease;
+    }
+    .product-image-wrapper:hover {
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .productinfo img {
+        width: 250px;
+        height: 250px;
+        object-fit: cover;
+    }
+    .productinfo .price {
+        color: #fff;
+        font-size: 14px;
+        margin: 5px 0;
+        background-color: #333;
+        display: inline-block;
+        padding: 2px 10px;
+        border-radius: 3px;
+    }
+    .productinfo p {
+        color: #0F1111;
+        font-size: 16px;
+        font-weight: 500;
+    }
+    .btn-default.add-to-add_to_cart {
+        background-color: #0073aa;
+        color: #fff;
+        border: none;
+        padding: 10px 15px;
+        font-size: 14px;
+        border-radius: 4px;
+        transition: background-color 0.3s ease;
+    }
+    .btn-default.add-to-add_to_cart:hover {
+        background-color: #005d88;
+    }
+    .product-overlay {
+        background: rgba(0, 115, 170, 0.8);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .product-image-wrapper:hover .product-overlay {
+        opacity: 1;
+    }
+    .overlay-content {
+        text-align: center;
+        background-color: #fff;
+        border: 1px solid #EAEDED;
+        padding: 10px;
+        border-radius: 4px;
+    }
+    .choose ul li a {
+        color: #666;
+        font-size: 12px;
+        padding: 5px;
+    }
+    .choose ul li a:hover {
+        color: #0073aa;
+    }
+    .category-tab .nav-tabs {
+        border-bottom: 2px solid #0073aa;
+    }
+    .category-tab .nav-tabs li a {
+        color: #0F1111;
+        font-weight: 500;
+    }
+    .category-tab .nav-tabs li a:hover {
+        color: #0073aa;
+    }
+    .category-tab .nav-tabs li.active a {
+        color: #0073aa;
+        border-bottom: 2px solid #0073aa;
+    }
+    .recommended_items .title {
+        font-size: 24px;
+        color: #0F1111;
+        font-weight: 600;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .recommended-item-control {
+        color: #0F1111;
+        font-size: 24px;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+    .left.recommended-item-control {
+        left: 10px;
+    }
+    .right.recommended-item-control {
+        right: 10px;
+    }
+</style>
+
+<section id="slider">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12">
+                <div id="slider-carousel" class="carousel slide" data-ride="carousel">
+                    <ol class="carousel-indicators">
+                        <li data-target="#slider-carousel" data-slide-to="0" class="active"></li>
+                        <li data-target="#slider-carousel" data-slide-to="1"></li>
+                        <li data-target="#slider-carousel" data-slide-to="2"></li>
+                    </ol>
+                    <div class="carousel-inner">
+                        <div class="item active">
+                            <div class="col-sm-6">
+                                <h1><span>E</span>-SHOPPER</h1>
+                                <button type="button" class="btn btn-default get">Get it now</button>
+                            </div>
+                            <div class="col-sm-6">
+                                <img src="{% static 'images/home/girl1.jpg' %}" class="girl img-responsive" alt="E-Shopper Promotion" />
+                                <img src="{% static 'images/home/pricing.png' %}" class="pricing" alt="Pricing Info" />
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="col-sm-6">
+                                <h1><span>E</span>-SHOPPER</h1>
+                                <button type="button" class="btn btn-default get">Get it now</button>
+                            </div>
+                            <div class="col-sm-6">
+                                <img src="{% static 'images/home/girl2.jpg' %}" class="girl img-responsive" alt="E-Shopper Promotion" />
+                                <img src="{% static 'images/home/pricing.png' %}" class="pricing" alt="Pricing Info" />
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="col-sm-6">
+                                <h1><span>E</span>-SHOPPER</h1>
+                                <button type="button" class="btn btn-default get">Get it now</button>
+                            </div>
+                            <div class="col-sm-6">
+                                <img src="{% static 'images/home/girl3.jpg' %}" class="girl img-responsive" alt="E-Shopper Promotion" />
+                                <img src="{% static 'images/home/pricing.png' %}" class="pricing" alt="Pricing Info" />
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#slider-carousel" class="left control-carousel hidden-xs" data-slide="prev">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+                    <a href="#slider-carousel" class="right control-carousel hidden-xs" data-slide="next">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-3">
+                <div class="left-sidebar">
+                    <h2>Categories</h2>
+                    <div class="panel-group category-products" id="accordian">
+                        {% for cat in category %}
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h4 class="panel-title">
+                                    <a data-toggle="collapse" data-parent="#accordian" href="#cat{{cat.id}}">
+                                        <span class="badge pull-right"><i class="fa fa-plus"></i></span>
+                                        {{ cat.name }}
+                                    </a>
+                                </h4>
+                            </div>
+                            <div id="cat{{cat.id}}" class="panel-collapse collapse">
+                                <div class="panel-body">
+                                    <ul>
+                                        {% for sub_cat in cat.sub_category_set.all %}
+                                        <li><a href="{% url 'index' %}?category={{sub_cat.id}}">{{ sub_cat.name }}</a></li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="brands_products">
+                        <h2>Brands</h2>
+                        <div class="brands-name">
+                            <ul class="nav nav-pills nav-stacked">
+                                {% for brand in brand %}
+                                <li>
+                                    <a href="{% url 'index' %}?brand={{brand.id}}">
+                                        <span class="pull-right">({{ brand.product_set.count }})</span>{{ brand.name }}
+                                    </a>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="price-range">
+                        <h2>Price Range</h2>
+                        <div class="well text-center">
+                            <input type="text" class="span2" value="" data-slider-min="0" data-slider-max="600" data-slider-step="5" data-slider-value="[250,450]" id="sl2"><br />
+                            <b class="pull-left">$0</b> <b class="pull-right">$600</b>
+                        </div>
+                    </div>
+                    <div class="shipping text-center">
+                        <img src="{% static 'images/home/shipping.jpg' %}" alt="Shipping Info" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-9 padding-right">
+                <div class="features_items">
+                    <h2 class="title text-center">Featured Items</h2>
+                    {% for prod in product %}
+                    <div class="col-sm-4">
+                        <div class="product-image-wrapper">
+                            <div class="single-products">
+                                <div class="productinfo text-center">
+                                    {% if prod.image %}
+                                        <img src="{{ prod.image.url }}" alt="{{ prod.name|default:'No Name' }}" />
+                                    {% else %}
+                                        <img src="{% static 'images/product-placeholder.jpg' %}" alt="No Image" />
+                                    {% endif %}
+                                    <div class="price">${{ prod.price|floatformat:2 }}</div>
+                                    <p>{{ prod.name|default:'N/A' }}</p>
+                                    <a href="{% url 'add_to_cart' id=prod.id %}" class="btn btn-default add-to-add_to_cart"><i class="fa fa-shopping-add_to_cart"></i> Add to cart</a>
+                                </div>
+                                <div class="product-overlay">
+                                    <div class="overlay-content">
+                                        <div class="price">${{ prod.price|floatformat:2 }}</div>
+                                        <p>{{ prod.name|default:'N/A' }}</p>
+                                        <a href="{% url 'add_to_cart' id=prod.id %}" class="btn btn-default add-to-add_to_cart"><i class="fa fa-shopping-add_to_cart"></i> Add to cart</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="choose">
+                                <ul class="nav nav-pills nav-justified">
+                                    <!-- Uncomment below if add_to_wishlist view is implemented -->
+                                    <li><a href="{% url 'add_to_wishlist' product_id=prod.id %}"><i class="fa fa-plus-square"></i> Add to wishlist</a></li> 
+                                    <!-- Uncomment below if add_to_compare view is implemented -->
+                                  <li><a href="{% url 'add_to_compare' product_id=prod.id %}"><i class="fa fa-plus-square"></i> Add to compare</a></li> 
+                                    {% comment %} <li><a href="#"><i class="fa fa-plus-square"></i> Add to wishlist (disabled)</a></li>
+                                    <li><a href="#"><i class="fa fa-plus-square"></i> Add to compare (disabled)</a></li> {% endcomment %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="category-tab">
+                    <div class="col-sm-12">
+                        <ul class="nav nav-tabs">
+                            {% for tab in category_tabs %}
+                            <li class="{% if forloop.first %}active{% endif %}">
+                                <a href="#tab{{ tab.id }}" data-toggle="tab">{{ tab.name }}</a>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <div class="tab-content">
+                        {% for tab in category_tabs %}
+                        <div class="tab-pane fade {% if forloop.first %}active in{% endif %}" id="tab{{ tab.id }}">
+                            {% for prod in tab.products %}
+                            <div class="col-sm-3">
+                                <div class="product-image-wrapper">
+                                    <div class="single-products">
+                                        <div class="productinfo text-center">
+                                            {% if prod.image %}
+                                                <img src="{{ prod.image.url }}" alt="{{ prod.name|default:'No Name' }}" />
+                                            {% else %}
+                                                <img src="{% static 'images/product-placeholder.jpg' %}" alt="No Image" />
+                                            {% endif %}
+                                            <div class="price">${{ prod.price|floatformat:2 }}</div>
+                                            <p>{{ prod.name|default:'N/A' }}</p>
+                                            <a href="{% url 'add_to_cart' id=prod.id %}" class="btn btn-default add-to-add_to_cart"><i class="fa fa-shopping-add_to_cart"></i> Add to add_to_cart</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="recommended_items">
+                    <h2 class="title text-center">Recommended Items</h2>
+                    <div id="recommended-item-carousel" class="carousel slide" data-ride="carousel">
+                        <div class="carousel-inner">
+                            {% for chunk in recommended_products %}
+                            <div class="item {% if forloop.first %}active{% endif %}">
+                                {% for prod in chunk %}
+                                <div class="col-sm-4">
+                                    <div class="product-image-wrapper">
+                                        <div class="single-products">
+                                            <div class="productinfo text-center">
+                                                {% if prod.image %}
+                                                    <img src="{{ prod.image.url }}" alt="{{ prod.name|default:'No Name' }}" />
+                                                {% else %}
+                                                    <img src="{% static 'images/product-placeholder.jpg' %}" alt="No Image" />
+                                                {% endif %}
+                                                <div class="price">${{ prod.price|floatformat:2 }}</div>
+                                                <p>{{ prod.name|default:'N/A' }}</p>
+                                                <a href="{% url 'add_to_cart' id=prod.id %}" class="btn btn-default add-to-add_to_cart"><i class="fa fa-shopping-add_to_cart"></i> Add to add_to_cart</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <a class="left recommended-item-control" href="#recommended-item-carousel" data-slide="prev">
+                            <i class="fa fa-angle-left"></i>
+                        </a>
+                        <a class="right recommended-item-control" href="#recommended-item-carousel" data-slide="next">
+                            <i class="fa fa-angle-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="viewed_products">
+                    <h2 class="title text-center">Recently Viewed</h2>
+                    <div class="row">
+                        {% for prod in viewed_products %}
+                        <div class="col-sm-3">
+                            <div class="product-image-wrapper">
+                                <div class="single-products">
+                                    <div class="productinfo text-center">
+                                        {% if prod.image %}
+                                            <img src="{{ prod.image.url }}" alt="{{ prod.name|default:'No Name' }}" />
+                                        {% else %}
+                                            <img src="{% static 'images/product-placeholder.jpg' %}" alt="No Image" />
+                                        {% endif %}
+                                        <div class="price">${{ prod.price|floatformat:2 }}</div>
+                                        <p>{{ prod.name|default:'N/A' }}</p>
+                                        <a href="{% url 'add_to_cart' id=prod.id %}" class="btn btn-default add-to-add_to_cart"><i class="fa fa-shopping-add_to_cart"></i> Add to cart</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Price Range Slider JavaScript -->
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+<link href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css" rel="stylesheet">
+<script>
+    $(function() {
+        $("#sl2").slider({
+            range: true,
+            min: 0,
+            max: 600,
+            step: 5,
+            values: [250, 450],
+            slide: function(event, ui) {
+                // Update price range display if needed
+            }
+        });
+    });
+</script>
+{% endblock %}

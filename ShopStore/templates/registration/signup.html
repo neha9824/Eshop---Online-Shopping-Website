@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block body %}
+<div class="container alert-container">
+    {% if messages %}
+    <div class="alert-messages">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+
+<section id="form" class="form-section">
+    <div class="container">
+        <div class="col-sm-4 col-sm-offset-1">
+            <div class="signup-form">
+                <h2>Create Your Account</h2>
+                <form method="POST" novalidate>
+                    {% csrf_token %}
+                    {% for field in form %}
+                        <div class="form-group">
+                            {{ field.errors }}
+                            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            <div class="password-wrapper">
+                                {{ field }}
+                                {% if field.label|lower == "password" or field.label|lower == "password confirmation" %}
+                                    <span class="password-toggle" onclick="togglePasswordVisibility(this)">
+                                        <i class="fa fa-eye" id="toggle-icon-{{ forloop.counter }}"></i>
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+
+                    <button class="btn btn-primary" type="submit">Signup</button><br>
+                    <span class="login-prompt">Already have an account?</span>
+                    <a href="{% url 'login' %}" class="login-link">Login</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .form-section {
+        margin-left: 30%;
+        padding: 40px 0;
+    }
+    .signup-form {
+        background-color: #ffffff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        max-width: 400px;
+    }
+    .signup-form h2 {
+        color: #0F1111;
+        margin-bottom: 20px;
+        font-size: 24px;
+        font-weight: 600;
+    }
+    .form-group label {
+        color: #0F1111;
+        font-weight: 500;
+        font-size: 14px;
+        margin-bottom: 5px;
+    }
+    .form-group .password-wrapper {
+        position: relative;
+        width: 100%;
+    }
+    .form-group input {
+        width: 100%;
+        padding: 8px 40px 8px 10px;
+        border: 1px solid #EAEDED;
+        border-radius: 4px;
+        color: #0F1111;
+        box-sizing: border-box;
+        font-size: 14px;
+    }
+    .form-group .errorlist {
+        color: #e74c3c;
+        font-size: 0.9em;
+        margin-top: 5px;
+    }
+    .btn-primary {
+        background-color: #0073aa !important;
+        border: none;
+        padding: 10px 20px;
+        color: #ffffff;
+        border-radius: 4px;
+        font-size: 14px;
+        transition: background-color 0.3s;
+        width: 100%;
+        margin-top: 10px;
+    }
+    .btn-primary:hover {
+        background-color: #005d8f !important;
+    }
+    .login-prompt {
+        margin-top: 10px;
+        color: #555;
+        font-size: 12px;
+    }
+    .login-link {
+        color: #0073aa;
+        text-decoration: none;
+        font-size: 12px;
+        margin-left: 5px;
+    }
+    .login-link:hover {
+        color: #005d8f;
+    }
+    .alert-container {
+        margin-top: 20px;
+        padding: 0 15px;
+    }
+    .alert-messages .alert {
+        border-radius: 4px;
+        margin-bottom: 10px;
+        padding: 10px;
+    }
+    .alert-success {
+        background-color: #2ecc71;
+        color: #ffffff;
+    }
+    .alert-error, .alert-danger {
+        background-color: #e74c3c;
+        color: #ffffff;
+    }
+    .alert-info {
+        background-color: #0073aa;
+        color: #ffffff;
+    }
+    .password-toggle {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        color: #0073aa;
+        font-size: 1.2em;
+        z-index: 1;
+    }
+    .password-wrapper {
+        position: relative;
+    }
+</style>
+
+<script>
+    function togglePasswordVisibility(element) {
+        const passwordInput = element.closest('.form-group').querySelector('input');
+        const icon = element.querySelector('i');
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+        } else {
+            passwordInput.type = 'password';
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
+        }
+    }
+</script>
+{% endblock %}

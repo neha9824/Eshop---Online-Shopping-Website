@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body %}
+<div class="container">
+    <h2>Your Wishlist</h2>
+    {% if wishlist_items %}
+    <div class="row features_items">
+        {% for item in wishlist_items %}
+        <div class="col-md-4">
+            <div class="product-image">
+                <a href="{% url 'product_detail' item.product.id %}">
+                    {% if item.product.image %}
+                        <img src="{{ item.product.image }}" alt="{{ item.product.name }}" class="img-responsive">
+                    {% else %}
+                        <img src="{% static 'images/product' %}{{ item.product.id }}.jpg" alt="{{ item.product.name }}" class="img-responsive">
+                    {% endif %}
+                </a>
+            </div>
+            <div class="product-info">
+                <a href="{% url 'product_detail' item.product.id %}" class="product-name">{{ item.product.name }}</a>
+                <div class="price">${{ item.product.price }}</div>
+                <div class="stock-status">{% if item.product.stock > 0 %}In Stock{% else %}Out of Stock{% endif %}</div>
+                <div class="action-buttons">
+                    <a href="{% url 'add_to_cart' item.product.id %}" class="btn btn-cart">
+                        <i class="fa fa-shopping-bag"></i> Add to Cart
+                    </a>
+                    <a href="{% url 'remove_from_wishlist' item.id %}" class="btn btn-danger">Remove</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>Your wishlist is empty.</p>
+    {% endif %}
+</div>
+{% endblock %}

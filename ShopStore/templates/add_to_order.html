@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Order Success{% endblock %}
+
+{% block body %}
+<section id="order_success">
+    <div class="container">
+        <h2>Order Placed Successfully!</h2>
+        <p>Thank you for your order. Your order ID is {{ order.id }}.</p>
+        <a href="{% url 'home' %}" class="btn btn-primary">Continue Shopping</a>
+    </div>
+</section>
+{% endblock %}

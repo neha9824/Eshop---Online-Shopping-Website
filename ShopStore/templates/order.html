@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block body %}
+<style>
+    .order-section {
+        background-color: #fff;
+        border: 1px solid #EAEDED;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .order-section h3 {
+        font-size: 20px;
+        color: #0F1111;
+        margin-bottom: 15px;
+        border-bottom: 1px solid #EAEDED;
+        padding-bottom: 10px;
+    }
+    .order-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    .order-table th, .order-table td {
+        padding: 12px;
+        border-bottom: 1px solid #EAEDED;
+        text-align: left;
+        font-size: 14px;
+    }
+    .order-table th {
+        background-color: #F7F7F7;
+        font-weight: 600;
+        color: #333;
+    }
+    .order-table td a {
+        color: #007185;
+        text-decoration: none;
+    }
+    .order-table td a:hover {
+        color: #C7511F;
+        text-decoration: underline;
+    }
+    .messages li {
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 4px;
+    }
+    .messages .success {
+        background-color: #d4edda;
+        color: #155724;
+    }
+    .messages .error {
+        background-color: #f8d7da;
+        color: #721c24;
+    }
+</style>
+
+<section id="cart_items">
+    <div class="container">
+        <div class="breadcrumbs">
+            <ol class="breadcrumb">
+                <li><a href="{% url 'index' %}">Home</a></li>
+                <li class="active">My Orders</li>
+            </ol>
+        </div>
+
+        <!-- Display success messages -->
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="{% if message.tags %}{{ message.tags }}{% endif %}">
+                        {{ message }}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        {% if orders %}
+            {% for order in orders %}
+                <div class="order-section">
+                    <h3>Order #{{ order.order_id }} - {{ order.created_at|date:"M d, Y H:i A" }}</h3>
+                    <p><strong>Status:</strong> {{ order.status }}</p>
+                    <p><strong>Total:</strong> ₹{{ order.total|floatformat:2 }}</p>
+                    <p><strong>Shipping Address:</strong> {{ order.address }}, {{ order.pincode }}</p>
+                    <p><strong>Phone:</strong> {{ order.phone }}</p>
+                    <div class="table-responsive cart_info">
+                        <table class="order-table">
+                            <thead>
+                                <tr class="cart_menu">
+                                    <th class="image">Item</th>
+                                    <th class="description">Product</th>
+                                    <th class="price">Price</th>
+                                    <th class="quantity">Quantity</th>
+                                    <th class="total">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="cart_product">
+                                        {% if order.product.image %}
+                                            <a href=""><img src="{{ order.product.image.url }}" alt="{{ order.product.name }}" height="100px"></a>
+                                        {% else %}
+                                            <p>No image available</p>
+                                        {% endif %}
+                                    </td>
+                                    <td class="cart_description">
+                                        <h4><a href="">{{ order.product.name }}</a></h4>
+                                    </td>
+                                    <td class="cart_price">
+                                        <p>₹{{ order.price|floatformat:2 }}</p>
+                                    </td>
+                                    <td class="cart_quantity">
+                                        <p>{{ order.quantity }}</p>
+                                    </td>
+                                    <td class="cart_total">
+                                        <p class="cart_total_price">₹{{ order.total|floatformat:2 }}</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="order-section">
+                <p>You haven't placed any orders yet.</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

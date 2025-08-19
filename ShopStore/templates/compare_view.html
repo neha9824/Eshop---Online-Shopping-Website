@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block body %}
+<section>
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12">
+                <h2>Compare Products</h2>
+                {% if compare_products %}
+                <div class="table-responsive">
+                    <table class="table table-condensed compare-table">
+                        <thead>
+                            <tr>
+                                <th></th> <!-- Empty cell for labels -->
+                                {% for product in compare_products %}
+                                <th class="text-center">{{ product.name }}</th>
+                                {% endfor %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="compare-label">Image</td>
+                                {% for product in compare_products %}
+                                <td class="text-center">
+                                    <img src="{{ product.image.url }}" alt="{{ product.name }}" class="img-responsive" style="max-height: 150px;">
+                                </td>
+                                {% endfor %}
+                            </tr>
+                            <tr>
+                                <td class="compare-label">Price</td>
+                                {% for product in compare_products %}
+                                <td class="text-center">US ${{ product.price }}</td>
+                                {% endfor %}
+                            </tr>
+                            <tr>
+                                <td class="compare-label">Availability</td>
+                                {% for product in compare_products %}
+                                <td class="text-center">
+                                    {% if product.stock > 0 %}In Stock{% else %}Out of Stock{% endif %}
+                                </td>
+                                {% endfor %}
+                            </tr>
+                            <tr>
+                                <td class="compare-label">Brand</td>
+                                {% for product in compare_products %}
+                                <td class="text-center">{{ product.brand.name|default:"E-SHOPPER" }}</td>
+                                {% endfor %}
+                            </tr>
+                            <tr>
+                                <td class="compare-label">Action</td>
+                                {% for product in compare_products %}
+                                <td class="text-center">
+                                    <a href="{% url 'add_to_cart' product.id %}" class="btn btn-fefault cart">
+                                        <i class="fa fa-shopping-cart"></i> Add to Cart
+                                    </a>
+                                    <a href="{% url 'remove_from_compare' product.id %}" class="btn btn-danger">
+                                        <i class="fa fa-times"></i> Remove
+                                    </a>
+                                </td>
+                                {% endfor %}
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p>Your comparison list is empty. <a href="{% url 'Product_Page' %}">Browse products</a> to add items for comparison.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.compare-table th, .compare-table td {
+    vertical-align: middle;
+    padding: 15px;
+}
+.compare-label {
+    font-weight: bold;
+    background-color: #f5f5f5;
+}
+</style>
+{% endblock %}

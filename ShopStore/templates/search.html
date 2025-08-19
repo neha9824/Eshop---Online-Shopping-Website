@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block body %}
+<div class="container">
+    <div class="features_items"><!--features_items-->
+        <h2 class="title text-center">Search Results</h2>
+        
+        <div class="container text-center">
+            <div class="logo-404">
+                <a href="index.html"><img src="images/home/logo.png" alt="" /></a>
+            </div>
+            {% if product|length < 1 %}
+            
+        </div>
+        {% endif %}      
+        {% if products %}
+            <div class="row">
+                {% for product in products %}
+                <div class="col-sm-4">
+                    <div class="product-image-wrapper">
+                        <div class="single-products">
+                            <div class="productinfo text-center">
+                                {% if product.image %}
+                                    <img src="{{ product.image.url }}" alt="{{ product.name }}" height="350px" />
+                                {% else %}
+                                    <img src="https://via.placeholder.com/300" alt="No image available" height="350px" />
+                                {% endif %}
+                                <h2>₹{{ product.price }}</h2>
+                                <p>{{ product.name }}</p>
+                                <a href="{% url 'add_to_cart' product.id %}" class="btn btn-default add-to-cart">
+                                    <i class="fa fa-shopping-cart"></i> Add to cart
+                                </a>
+                            </div>
+                            <div class="product-overlay">
+                                <div class="overlay-content">
+                                    <h2>₹{{ product.price }}</h2>
+                                    <p>{{ product.name }}</p>
+                                    <a href="{% url 'add_to_cart' product.id %}" class="btn btn-default add-to-cart">
+                                        <i class="fa fa-shopping-cart"></i> Add to cart
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="choose">
+                            <ul class="nav nav-pills nav-justified">
+                                <li><a href="#"><i class="fa fa-plus-square"></i> Add to wishlist</a></li>
+                                <li><a href="#"><i class="fa fa-plus-square"></i> Add to compare</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="text-center">
+                <div class="logo-404">
+                    {% comment %} <a href="{% url 'index' %}"><img src="{% static 'images/home/logo.png' %}" alt="Home" /></a> {% endcomment %}
+                </div>
+                <div class="content-404">
+                    {% comment %} <img src="{% static 'images/404/404.png' %}" class="img-responsive" alt="404" /> {% endcomment %}
+                    <h2><b>OOPS!</b> We Couldn’t Find Any Products</h2>
+                    <p>No products found for your search query. Please try again with different keywords.</p>
+                    <h3><a href="{% url 'index' %}">Back to Home</a></h3>
+                </div>
+            </div>
+        {% endif %}
+
+        <!-- Pagination -->
+        {% if page_obj %}
+            <div class="pagination text-center">
+                <span class="step-links">
+                    {% if page_obj.has_previous %}
+                        <a href="?query={{ query }}&page=1">« First</a>
+                        <a href="?query={{ query }}&page={{ page_obj.previous_page_number }}">Previous</a>
+                    {% endif %}
+                    <span class="current">
+                        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                    </span>
+                    {% if page_obj.has_next %}
+                        <a href="?query={{ query }}&page={{ page_obj.next_page_number }}">Next</a>
+                        <a href="?query={{ query }}&page={{ page_obj.paginator.num_pages }}">Last »</a>
+                    {% endif %}
+                </span>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

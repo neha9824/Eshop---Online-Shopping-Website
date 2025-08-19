@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block body %}
+<section id="order_form">
+    <div class="container">
+        <div class="breadcrumbs">
+            <ol class="breadcrumb">
+              <li><a href="/">Home</a></li>
+              <li class="active">Create Order</li>
+            </ol>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="product">Product</label>
+                <input type="text" name="product" class="form-control" id="product" required>
+            </div>
+            <div class="form-group">
+                <label for="price">Price</label>
+                <input type="number" name="price" class="form-control" id="price" required>
+            </div>
+            <div class="form-group">
+                <label for="quantity">Quantity</label>
+                <input type="number" name="quantity" class="form-control" id="quantity" required>
+            </div>
+            <div class="form-group">
+                <label for="address">Address</label>
+                <textarea name="address" class="form-control" id="address" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone</label>
+                <input type="text" name="phone" class="form-control" id="phone" required>
+            </div>
+            <div class="form-group">
+                <label for="pincode">Pincode</label>
+                <input type="text" name="pincode" class="form-control" id="pincode" required>
+            </div>
+            <div class="form-group">
+                <label for="total">Total</label>
+                <input type="number" name="total" class="form-control" id="total" required>
+            </div>
+            <div class="form-group">
+                <label for="image">Product Image</label>
+                <input type="file" name="image" class="form-control" id="image">
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

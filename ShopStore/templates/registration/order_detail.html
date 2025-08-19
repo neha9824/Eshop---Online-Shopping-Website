@@ -1,0 +1,20 @@
+<!-- order_detail.html -->
+{% extends "base.html" %}
+{% block body %}
+<!-- order_detail.html -->
+
+{% if orders %}
+    <h2>Your Orders</h2>
+    <ul>
+    {% for order in orders %}
+        <li>
+            <img src="{{ order.image.url }}" alt="{{ order.product }}" style="width: 50px;">
+            {{ order.product }} - {{ order.quantity }} x ₹{{ order.price }}
+            <a href="{% url 'remove_order_item' order.id %}">Remove</a>
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>Your order is empty.</p>
+{% endif %}
+{% endblock %}

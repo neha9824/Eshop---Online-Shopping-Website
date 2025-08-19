@@ -1,0 +1,322 @@
+{% extends "base.html" %}
+
+{% block body %}
+<style>
+    /* Amazon-inspired styles with #0073aa color scheme */
+    body {
+        font-family: 'Arial', sans-serif;
+        color: #0F1111;
+        background-color: #F3F3F3;
+    }
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+    }
+    .left-sidebar h2 {
+        font-size: 18px;
+        color: #0F1111;
+        margin-bottom: 15px;
+        font-weight: 600;
+    }
+    .panel-group .panel {
+        border: none;
+        box-shadow: none;
+        background-color: transparent;
+    }
+    .panel-heading {
+        background-color: #fff !important;
+        border: 1px solid #EAEDED !important;
+        border-radius: 4px;
+        margin-bottom: 5px;
+    }
+    .panel-title a {
+        color: #0F1111 !important;
+        font-size: 14px;
+        display: block;
+        padding: 10px;
+        font-weight: 500;
+    }
+    .panel-title a:hover {
+        color: #0073aa !important;
+    }
+    .badge {
+        background-color: #0073aa !important;
+        color: #fff !important;
+        font-size: 12px;
+    }
+    .panel-body {
+        background-color: #fff;
+        color: #0F1111;
+        padding: 10px;
+        border: 1px solid #EAEDED;
+        border-radius: 4px;
+    }
+    .panel-body ul {
+        list-style: none;
+        padding-left: 0;
+    }
+    .panel-body ul li a {
+        color: #0073aa;
+        font-size: 14px;
+    }
+    .panel-body ul li a:hover {
+        color: #005d88;
+    }
+    .brands-name ul {
+        background-color: #fff;
+        border: 1px solid #EAEDED;
+        border-radius: 4px;
+    }
+    .brands-name ul li a {
+        color: #0F1111;
+        font-size: 14px;
+        padding: 10px;
+        border-bottom: 1px solid #EAEDED;
+        display: block;
+    }
+    .brands-name ul li a:hover {
+        color: #0073aa;
+    }
+    .price-range .well {
+        background-color: #fff;
+        border: 1px solid #EAEDED;
+        border-radius: 4px;
+        padding: 20px;
+        text-align: center;
+        color: #0F1111;
+    }
+    .price-range .well b {
+        color: #0F1111;
+        font-size: 14px;
+    }
+    .price-range input[type="text"] {
+        width: 100%;
+        background-color: #fff;
+        border: 1px solid #0073aa;
+        border-radius: 4px;
+        height: 10px;
+        -webkit-appearance: none;
+    }
+    .price-range input[type="text"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 15px;
+        height: 15px;
+        background: #0073aa;
+        cursor: pointer;
+        border-radius: 50%;
+    }
+    .price-range input[type="text"]::-moz-range-thumb {
+        width: 15px;
+        height: 15px;
+        background: #0073aa;
+        cursor: pointer;
+        border-radius: 50%;
+    }
+    .shipping img {
+        width: 250px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 4px;
+    }
+    .features_items h2 {
+        font-size: 24px;
+        color: #0F1111;
+        font-weight: 600;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .product-image-wrapper {
+        background-color: #fff;
+        border: 1px solid #EAEDED;
+        border-radius: 4px;
+        padding: 15px;
+        margin-bottom: 20px;
+        transition: box-shadow 0.3s ease;
+    }
+    .product-image-wrapper:hover {
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .productinfo img {
+        width: 250px;
+        height: 250px;
+        object-fit: contain;
+    }
+    .productinfo h2 {
+        font-size: 18px;
+        color: #B12704;
+        margin: 10px 0;
+    }
+    .productinfo p {
+        font-size: 16px;
+        color: #0F1111;
+        font-weight: 500;
+    }
+    .btn-default.add-to-add_to_cart {
+        background-color: #0073aa;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 4px;
+        font-size: 14px;
+        transition: background-color 0.3s ease;
+    }
+    .btn-default.add-to-add_to_cart:hover {
+        background-color: #005d88;
+    }
+    .product-overlay {
+        background: rgba(0, 115, 170, 0.8);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .product-image-wrapper:hover .product-overlay {
+        opacity: 1;
+    }
+    .overlay-content {
+        text-align: center;
+        background-color: #fff;
+        border: 1px solid #EAEDED;
+        padding: 10px;
+        border-radius: 4px;
+    }
+    .choose ul li a {
+        color: #565959;
+        font-size: 12px;
+        padding: 5px;
+    }
+    .choose ul li a:hover {
+        color: #0073aa;
+    }
+    .pagination {
+        display: flex;
+        justify-content: center;
+        margin-top: 20px;
+        padding: 0;
+    }
+    .pagination li {
+        margin: 0 5px;
+    }
+    .pagination li a, .pagination li span {
+        color: #0073aa;
+        border: 1px solid #EAEDED;
+        padding: 8px 12px;
+        border-radius: 4px;
+        font-size: 14px;
+        text-decoration: none;
+    }
+    .pagination li.active span {
+        background-color: #0073aa;
+        color: #fff;
+        border-color: #0073aa;
+    }
+    .pagination li a:hover {
+        background-color: #f0f2f2;
+        border-color: #0073aa;
+    }
+    .pagination li.disabled span {
+        color: #999;
+        border-color: #EAEDED;
+        background-color: #fff;
+    }
+</style>
+
+<section>
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-3">
+                <div class="left-sidebar">
+                    <h2>Categories</h2>
+                    <div class="panel-group category-products" id="accordian">
+                        {% for cat in category %}
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h4 class="panel-title">
+                                    <a data-toggle="collapse" data-parent="#accordian" href="#{{cat.id}}">
+                                        <span class="badge pull-right"><i class="fa fa-plus"></i></span>
+                                        {{cat.name}}
+                                    </a>
+                                </h4>
+                            </div>
+                            <div id="{{cat.id}}" class="panel-collapse collapse">
+                                <div class="panel-body">
+                                    <ul>
+                                        {% for sub_cat in cat.sub_category_set.all %}
+                                        <li><a href="/product/?category={{sub_cat.id}}">{{sub_cat.name}}</a></li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="brands_products">
+                        <h2>Brands</h2>
+                        <div class="brands-name">
+                            <ul class="nav nav-pills nav-stacked">
+                                {% for i in brand %}
+                                <li><a href="/product/?brand={{i.id}}"><span class="pull-right">(50)</span>{{i.name}}</a></li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="price-range">
+                        <h2>Price Range</h2>
+                        <div class="well">
+                            <input type="text" class="span2" value="" data-slider-min="0" data-slider-max="600" data-slider-step="5" data-slider-value="[250,450]" id="sl2"><br />
+                            <b>$0</b> <b class="pull-right">$600</b>
+                        </div>
+                    </div>
+
+                    <div class="shipping text-center">
+                        <img src="/static/images/home/shipping.jpg" alt="Shipping Info" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-9 padding-right">
+                <div class="features_items">
+                    <h2 class="title text-center">Featured Items</h2>
+                    {% for prod in page_obj %}
+                    <div class="col-sm-4">
+                        <div class="product-image-wrapper">
+                            <div class="single-products">
+                                <div class="productinfo text-center">
+                                    <img src="{{prod.image}}" alt="{{prod.name}}" />
+                                    <h2>${{prod.price}}</h2>
+                                    <p>{{prod.name}}</p>
+                                    <a href="{% url 'add_to_cart' prod.id %}" class="btn btn-default add-to-add_to_cart"><i class="fa fa-shopping-add_to_cart"></i>Add to add_to_cart</a>
+                                </div>
+                                <div class="product-overlay">
+                                    <div class="overlay-content">
+                                        <h2>${{prod.price}}</h2>
+                                        <p>{{prod.name}}</p>
+                                        <a href="{% url 'add_to_cart' prod.id %}" class="btn btn-default add-to-add_to_cart"><i class="fa fa-shopping-add_to_cart"></i>Add to add_to_cart</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="choose">
+                                <ul class="nav nav-pills nav-justified">
+                                    <li><a href="{% url 'product_detail' prod.id %}"><i class="fa fa-plus-square"></i>View Product</a></li>
+                                    <li><a href="#"><i class="fa fa-plus-square"></i>Add to wishlist</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

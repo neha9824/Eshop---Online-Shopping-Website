@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block body %}
+<style>
+    .cart_quantity_button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .cart_quantity_button a {
+        background-color: #007185;
+        color: #fff;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 4px;
+        text-decoration: none;
+        font-size: 14px;
+        margin: 0 5px;
+        transition: background-color 0.3s ease;
+    }
+    .cart_quantity_button a:hover {
+        background-color: #005d88;
+    }
+    .cart_quantity_button input {
+        width: 40px;
+        text-align: center;
+        border: 1px solid #EAEDED;
+        border-radius: 4px;
+        margin: 0 5px;
+    }
+    .cart_quantity_delete {
+        background-color: #d9534f;
+        color: #fff;
+        padding: 5px 10px;
+        border-radius: 4px;
+        text-decoration: none;
+    }
+    .cart_quantity_delete:hover {
+        background-color: #c9302c;
+    }
+    .messages li {
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 4px;
+    }
+    .messages .success {
+        background-color: #d4edda;
+        color: #155724;
+    }
+    .messages .error {
+        background-color: #f8d7da;
+        color: #721c24;
+    }
+</style>
+
+<section id="cart_items">
+    <div class="container">
+        <div class="breadcrumbs">
+            <ol class="breadcrumb">
+                <li><a href="{% url 'index' %}">Home</a></li>
+                <li class="active">Shopping Cart</li>
+            </ol>
+        </div>
+
+        <!-- Display messages -->
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="{% if message.tags %}{{ message.tags }}{% endif %}">
+                        {{ message }}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <div class="table-responsive cart_info">
+            <table class="table table-condensed">
+                <thead>
+                    <tr class="cart_menu">
+                        <td class="image">Item</td>
+                        <td class="description"></td>
+                        <td class="price">Price</td>
+                        <td class="quantity">Quantity</td>
+                        <td class="total">Total</td>
+                        <td></td>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart_items %}
+                    <tr>
+                        <td class="cart_product">
+                            {% if item.product.image %}
+                                <a href=""><img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" height="100px"></a>
+                            {% else %}
+                                <p>No image available</p>
+                            {% endif %}
+                        </td>
+                        <td class="cart_description">
+                            <h4><a href="">{{ item.product.name }}</a></h4>
+                        </td>
+                        <td class="cart_price">
+                            <p>₹{{ item.product.price|floatformat:2 }}</p>
+                        </td>
+                        <td class="cart_quantity">
+                            <div class="cart_quantity_button">
+                                <a class="cart_quantity_down" href="{% url 'item_decrement' id=item.id %}"> − </a>
+                                <input class="cart_quantity_input" type="text" name="quantity" value="{{ item.quantity }}" readonly>
+                                <a class="cart_quantity_up" href="{% url 'item_increment' id=item.id %}"> + </a>
+                            </div>
+                        </td>
+                        <td class="cart_total">
+                            <p class="cart_total_price">₹{{ item.total_price|floatformat:2 }}</p>
+                        </td>
+                        <td class="cart_delete">
+                            <a class="cart_quantity_delete" href="{% url 'remove_from_cart' id=item.id %}"><i class="fa fa-times"></i></a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="2"></td>
+                        <td><hr><h4>Sub Total:</h4></td>
+                        <td></td>
+                        <td><hr><h3>₹{{ total|floatformat:2 }}</h3></td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal" data-whatever="@mdo" style="float:right">Checkout</button>
+    </div>
+</section>
+
+<br>
+<!-- Bootstrap modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Checkout</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form method="post" action="{% url 'checkout' %}">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="address" class="col-form-label">Address:</label>
+                        <input type="text" name="address" class="form-control" id="address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone" class="col-form-label">Phone:</label>
+                        <input type="text" name="phone" class="form-control" id="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pincode" class="col-form-label">Pincode:</label>
+                        <input type="text" name="pincode" class="form-control" id="pincode" required>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary">Place Order</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+
+{% block body %}
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        color: #0F1111;
+        background-color: #F3F3F3;
+    }
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    .account-header {
+        background-color: #fff;
+        padding: 20px;
+        border: 1px solid #EAEDED;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .account-header h1 {
+        font-size: 28px;
+        color: #0F1111;
+        margin: 0 0 10px;
+    }
+    .account-header p {
+        font-size: 16px;
+        color: #555;
+        margin: 0;
+    }
+    .account-section {
+        background-color: #fff;
+        border: 1px solid #EAEDED;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .account-section h2 {
+        font-size: 20px;
+        color: #0F1111;
+        margin-bottom: 15px;
+        font-weight: 600;
+        border-bottom: 1px solid #EAEDED;
+        padding-bottom: 10px;
+    }
+    .account-section p {
+        font-size: 16px;
+        color: #0F1111;
+        margin: 10px 0;
+    }
+    .account-section p strong {
+        color: #333;
+        width: 150px;
+        display: inline-block;
+    }
+    .order-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+    .order-table th, .order-table td {
+        padding: 12px;
+        border-bottom: 1px solid #EAEDED;
+        text-align: left;
+        font-size: 14px;
+    }
+    .order-table th {
+        background-color: #F7F7F7;
+        font-weight: 600;
+        color: #333;
+    }
+    .order-table td a {
+        color: #007185;
+        text-decoration: none;
+        font-weight: 500;
+    }
+    .order-table td a:hover {
+        color: #C7511F;
+        text-decoration: underline;
+    }
+    .btn {
+        background-color: #007185;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 4px;
+        font-size: 14px;
+        text-decoration: none;
+        display: inline-block;
+        transition: background-color 0.3s ease;
+    }
+    .btn:hover {
+        background-color: #005d88;
+    }
+    .btn-logout {
+        background-color: #d9534f;
+    }
+    .btn-logout:hover {
+        background-color: #c9302c;
+    }
+    .account-actions {
+        margin-top: 20px;
+    }
+</style>
+
+<div class="container">
+    <div class="breadcrumbs">
+        <ol class="breadcrumb">
+            <li><a href="{% url 'index' %}">Home</a></li>
+            <li class="active">My Account</li>
+        </ol>
+    </div>
+
+    <div class="account-header">
+        <h1>Hello, {{ user.first_name|default:user.username }}</h1>
+        <p>Manage your account details and view your shopping activity.</p>
+    </div>
+
+    <div class="account-section" id="user-info">
+        <h2>Account Information</h2>
+        <p><strong>Username:</strong> {{ user.username }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        {% if user.first_name or user.last_name %}
+            <p><strong>Full Name:</strong> {{ user.first_name }} {{ user.last_name }}</p>
+        {% endif %}
+        {% if user_profile.gender %}
+            <p><strong>Gender:</strong> {{ user_profile.get_gender_display }}</p>
+        {% endif %}
+        {% if user_profile.phone %}
+            <p><strong>Phone:</strong> {{ user_profile.phone }}</p>
+        {% endif %}
+        {% if user_profile.address %}
+            <p><strong>Address:</strong> {{ user_profile.address }}</p>
+        {% endif %}
+        {% if user_profile.pincode %}
+            <p><strong>Pincode:</strong> {{ user_profile.pincode }}</p>
+        {% endif %}
+        
+    </div>
+
+    <div class="account-section" id="orders">
+        <h2>Your Orders</h2>
+        {% if orders %}
+            <table class="order-table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Date</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                    <tr>
+                        <td>#{{ order.id }}</td>
+                        <td>{{ order.created_at|date:"M d, Y" }}</td>
+                        <td>₹{{ order.total|floatformat:2 }}</td>
+                        <td>{{ order.status }}</td>
+                        {% comment %} <td><a href="{% url 'order_detail' id=order.id %}">View Details</a></td> {% endcomment %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>You haven't placed any orders yet.</p>
+        {% endif %}
+        <div class="account-actions">
+            <a href="{% url 'cart_detail' %}" class="btn">View Cart ({{ cart_items_count }})</a>
+            <a href="{% url 'logout' %}" class="btn btn-logout">Sign Out</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

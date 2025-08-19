@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block body %}
+<style>
+    .edit-product-container {
+        max-width: 1200px;
+        margin: 20px auto;
+        padding: 20px;
+        background-color: #fff;
+        border: 1px solid #EAEDED;
+        border-radius: 4px;
+    }
+    .edit-product-form {
+        padding: 20px;
+        background-color: #F3F3F3;
+        border-radius: 4px;
+    }
+    .edit-product-form .form-group {
+        margin-bottom: 15px;
+    }
+    .edit-product-form label {
+        font-weight: 500;
+        color: #0F1111;
+    }
+    .edit-product-form input, .edit-product-form select, .edit-product-form textarea {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #EAEDED;
+        border-radius: 4px;
+    }
+    .edit-product-form button {
+        background-color: #FF9900;
+        color: #0F1111;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 4px;
+        font-size: 14px;
+        cursor: pointer;
+    }
+    .edit-product-form button:hover {
+        background-color: #FFA41C;
+    }
+    .error {
+        color: #B12704;
+        font-size: 12px;
+    }
+</style>
+
+<div class="edit-product-container">
+    <h2>Edit Product: {{ product.name }}</h2>
+
+    <div class="edit-product-form">
+        <form method="post" enctype="multipart/form-data" id="productForm">
+            {% csrf_token %}
+            <!-- Category Dropdown -->
+            <div class="form-group">
+                <label for="id_category">Category</label>
+                <select name="category" id="id_category" required>
+                    <option value="">Select Category</option>
+                    {% for category in categories %}
+                        <option value="{{ category.id }}" {% if category.id == product.sub_category.category.id %}selected{% endif %}>
+                            {{ category.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+                {% if form.category.errors %}
+                    <div class="error">{{ form.category.errors }}</div>
+                {% endif %}
+            </div>
+            <!-- Subcategory Dropdown -->
+            <div class="form-group">
+                <label for="id_sub_category">Subcategory</label>
+                <select name="sub_category" id="id_sub_category" required>
+                    <option value="">Select Subcategory</option>
+                    {% if product.sub_category %}
+                        {% for subcategory in product.sub_category.category.sub_category_set.all %}
+                            <option value="{{ subcategory.id }}" {% if subcategory.id == product.sub_category.id %}selected{% endif %}>
+                                {{ subcategory.name }}
+                            </option>
+                        {% endfor %}
+                    {% endif %}
+                </select>
+                {% if form.sub_category.errors %}
+                    <div class="error">{{ form.sub_category.errors }}</div>
+                {% endif %}
+            </div>
+            <!-- Other Form Fields -->
+            {% for field in form %}
+                {% if field.name not in 'category,sub_category' %}
+                    <div class="form-group">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <div class="error">{{ field.errors }}</div>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            {% endfor %}
+            <button type="submit">Update Product</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const categorySelect = document.getElementById('id_category');
+        const subCategorySelect = document.getElementById('id_sub_category');
+        const subCategoryUrl = '{% url "get_subcategories" %}'; // Use Django URL tag for absolute path
+
+        function loadSubcategories(categoryId) {
+            if (!categoryId) {
+                subCategorySelect.innerHTML = '<option value="">Select Subcategory</option>';
+                return;
+            }
+            fetch(`${subCategoryUrl}?category_id=${categoryId}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    subCategorySelect.innerHTML = '<option value="">Select Subcategory</option>';
+                    data.subcategories.forEach(subcategory => {
+                        const option = document.createElement('option');
+                        option.value = subcategory.id;
+                        option.textContent = subcategory.name;
+                        subCategorySelect.appendChild(option);
+                    });
+                    const currentSubcategory = '{{ product.sub_category.id|default:"" }}';
+                    if (currentSubcategory) {
+                        subCategorySelect.value = currentSubcategory;
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching subcategories:', error);
+                    subCategorySelect.innerHTML = '<option value="">Error loading subcategories</option>';
+                });
+        }
+
+        categorySelect.addEventListener('change', function() {
+            loadSubcategories(this.value);
+        });
+
+        if (categorySelect.value) {
+            loadSubcategories(categorySelect.value);
+        }
+    });
+</script>
+{% endblock %}

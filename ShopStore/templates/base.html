@@ -1,0 +1,850 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="E-Shop - Your online shopping destination">
+    <meta name="author" content="E-Shop Team">
+    <title>Home | E-Shop</title>
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/font-awesome.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/prettyPhoto.css' %}" rel="stylesheet">
+    <link href="{% static 'css/price-range.css' %}" rel="stylesheet">
+    <link href="{% static 'css/animate.css' %}" rel="stylesheet">
+    <link href="{% static 'css/main.css' %}" rel="stylesheet">
+    <link href="{% static 'css/responsive.css' %}" rel="stylesheet">
+    <!--[if lt IE 9]>
+    <script src="{% static 'js/html5shiv.js' %}"></script>
+    <script src="{% static 'js/respond.min.js' %}"></script>
+    <![endif]-->       
+    <link rel="shortcut icon" href="{% static 'images/ico/favicon.ico' %}">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="{% static 'images/ico/apple-touch-icon-144-precomposed.png' %}">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="{% static 'images/ico/apple-touch-icon-114-precomposed.png' %}">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="{% static 'images/ico/apple-touch-icon-72-precomposed.png' %}">
+    <link rel="apple-touch-icon-precomposed" href="{% static 'images/ico/apple-touch-icon-57-precomposed.png' %}">
+
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            color: #0F1111;
+            background-color: #F3F3F3;
+            margin: 0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        .header_top {
+            background-color: #131921;
+            color: #ffffff;
+            padding: 10px 0;
+        }
+        .contactinfo ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .contactinfo ul li {
+            display: inline-block;
+            margin-right: 15px;
+        }
+        .contactinfo ul li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .contactinfo ul li a:hover {
+            color: #FF9900;
+        }
+        .social-icons ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .social-icons ul li {
+            display: inline-block;
+            margin-left: 10px;
+        }
+        .social-icons ul li a {
+            color: #ffffff;
+            font-size: 16px;
+        }
+        .social-icons ul li a:hover {
+            color: #FF9900;
+        }
+        .header-middle {
+            background-color: #ffffff;
+            padding: 15px 0;
+            border-bottom: 1px solid #EAEDED;
+        }
+        .logo img {
+            width: 150px;
+            height: auto;
+        }
+        .shop-menu ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .shop-menu ul li {
+            display: inline-block;
+            margin-left: 15px;
+        }
+        .shop-menu ul li a {
+            color: #0F1111;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .shop-menu ul li a:hover {
+            color: #FF9900;
+            background-color: #f9f9f9;
+        }
+        .header-bottom {
+            background-color: #232F3E;
+            padding: 10px 0;
+        }
+        .mainmenu ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .mainmenu ul li {
+            display: inline-block;
+            margin-right: 15px;
+            position: relative;
+        }
+        .mainmenu ul li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+        }
+        .mainmenu ul li a:hover, .mainmenu ul li.active a {
+            color: #FF9900;
+        }
+        .sub-menu {
+            display: none;
+            position: absolute;
+            background-color: #ffffff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            min-width: 200px;
+            z-index: 1000;
+        }
+        .mainmenu ul li:hover .sub-menu {
+            display: block;
+        }
+        .sub-menu li {
+            display: block;
+        }
+        .sub-menu li a {
+            color: #0F1111;
+            padding: 10px;
+            display: block;
+        }
+        .sub-menu li a:hover {
+            color: #FF9900;
+            background-color: #f9f9f9;
+        }
+        .search-container {
+            display: flex;
+            width: 100%;
+            max-width: 600px;
+            position: relative;
+        }
+        .search-container select {
+            border: 1px solid #EAEDED;
+            background-color: #F3F3F3;
+            color: #0F1111;
+            padding: 8px;
+            font-size: 14px;
+            border-radius: 4px 0 0 4px;
+            width: 150px;
+        }
+        .search-container input {
+            border: 1px solid #EAEDED;
+            border-left: none;
+            background-color: #ffffff;
+            color: #0F1111;
+            padding: 8px;
+            font-size: 14px;
+            flex: 1;
+            border-radius: 0;
+        }
+        .search-container button {
+            background-color: #FEBD69;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+        .search-container button i {
+            color: #0F1111;
+        }
+        .search-container input::placeholder {
+            color: #555555;
+        }
+        .autocomplete-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 150px;
+            right: 45px;
+            background-color: #ffffff;
+            border: 1px solid #EAEDED;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: none;
+        }
+        .autocomplete-suggestions div {
+            padding: 10px;
+            cursor: pointer;
+        }
+        .autocomplete-suggestions div:hover {
+            background-color: #F3F3F3;
+        }
+        #sidebar .panel-heading {
+            background-color: #f1f1f1;
+            color: #0F1111;
+            font-weight: bold;
+            padding: 10px;
+        }
+        #sidebar .list-group-item {
+            background-color: #fff;
+            color: #0F1111;
+            border: none;
+            padding: 10px;
+        }
+        #sidebar .list-group-item:hover {
+            background-color: #f9f9f9;
+            color: #FF9900;
+        }
+        .features_items {
+            margin-top: 20px;
+        }
+        .features_items .col-md-4 {
+            margin-bottom: 30px;
+            position: relative;
+        }
+        .features_items .product-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border: 1px solid #EAEDED;
+        }
+        .features_items .product-info {
+            text-align: left;
+            padding: 15px;
+            background-color: #ffffff;
+            border: 1px solid #EAEDED;
+            border-top: none;
+        }
+        .features_items .price {
+            color: #B12704;
+            font-size: 18px;
+            margin: 5px 0;
+        }
+        .features_items .list-price {
+            color: #555555;
+            font-size: 14px;
+            text-decoration: line-through;
+            margin-left: 10px;
+        }
+        .features_items .discount {
+            color: #008000;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+        .features_items .product-name {
+            color: #0F1111;
+            font-size: 16px;
+            margin: 5px 0;
+            font-weight: 500;
+        }
+        .features_items .stock-status {
+            color: #008000;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+        .features_items .rating {
+            color: #FF9900;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+        .features_items .rating i {
+            margin-right: 2px;
+        }
+        .features_items .btn-cart {
+            background-color: #FF9900;
+            color: #0F1111;
+            border: none;
+            padding: 8px 15px;
+            font-size: 14px;
+            border-radius: 3px;
+            margin-right: 10px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .features_items .btn-cart i {
+            margin-right: 5px;
+        }
+        .features_items .btn-buy-now {
+            background-color: #FFA41C;
+            color: #0F1111;
+            border: none;
+            padding: 8px 15px;
+            font-size: 14px;
+            border-radius: 3px;
+            margin-right: 10px;
+        }
+        .features_items .btn-wishlist {
+            background-color: transparent;
+            color: #0F1111;
+            border: 1px solid #D5D9D9;
+            padding: 8px 15px;
+            font-size: 14px;
+            border-radius: 3px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .features_items .btn-wishlist i {
+            margin-right: 5px;
+            color: #FF9900;
+        }
+        .features_items .btn:hover {
+            opacity: 0.9;
+        }
+        .features_items .col-md-4:hover .product-image {
+            opacity: 0.9;
+            transition: opacity 0.3s;
+        }
+        .features_items .options a {
+            color: #0066C0;
+            font-size: 12px;
+            margin: 0 5px;
+            text-decoration: none;
+        }
+        .features_items .options a:hover {
+            color: #FF9900;
+            text-decoration: underline;
+        }
+        .delivery-info {
+            font-size: 12px;
+            color: #555555;
+            margin: 5px 0;
+        }
+        .footer-top {
+            background-color: #232F3E;
+            color: #ffffff;
+            padding: 20px 0;
+        }
+        .companyinfo h2 {
+            color: #FF9900;
+        }
+        .companyinfo p {
+            color: #ffffff;
+        }
+        .video-gallery img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+        .video-gallery p, .video-gallery h2 {
+            color: #ffffff;
+        }
+        .overlay-icon i {
+            color: #FF9900;
+        }
+        .address img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+        .address p {
+            color: 0;
+        }
+        .footer-widget {
+            background-color: #131921;
+            color: #ffffff;
+            padding: 20px;
+        }
+        .single-widget h2 {
+            color: #FF9900;
+        }
+        .single-widget ul {
+            list-style: none;
+            padding: 0;
+        }
+        .single-widget ul li a {
+            color: #ffffff;
+            text-decoration: none;
+        }
+        .single-widget ul li a:hover {
+            color: #FF9900;
+        }
+        .searchform input {
+            background-color: #ffffff;
+            border: 1px solid #ffffff;
+            color: #0F1111;
+            padding: 5px;
+            width: 80%;
+        }
+        .searchform button {
+            background-color: #FF9900;
+            border: none;
+            color: #0F1111;
+            padding: 5px 10px;
+        }
+        .searchform button:hover {
+            background-color: #FFA41C;
+        }
+        .footer-bottom {
+            background-color: #0F1419;
+            color: #ffffff;
+            padding: 10px 0;
+            text-align: center;
+        }
+        .footer-bottom a {
+            color: #FF9900;
+            text-decoration: none;
+        }
+        .footer-bottom a:hover {
+            color: #FFA41C;
+        }
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1050;
+        }
+    </style>
+</head>
+
+<body>
+    <header id="header">
+        <div class="header_top">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="contactinfo">
+                            <ul class="nav nav-pills">
+                                <li><a href="#"><i class="fa fa-phone"></i> +2 95 01 88 821</a></li>
+                                <li><a href="#"><i class="fa fa-envelope"></i> info@domain.com</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="social-icons pull-right">
+                            <ul class="nav navbar-nav">
+                                <li><a href="#"><i class="fa fa-facebook"></i></a></li>
+                                <li><a href="#"><i class="fa fa-twitter"></i></a></li>
+                                <li><a href="#"><i class="fa fa-linkedin"></i></a></li>
+                                <li><a href="#"><i class="fa fa-dribbble"></i></a></li>
+                                <li><a href="#"><i class="fa fa-google-plus"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="header-middle">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-4">
+                        <div class="logo pull-left">
+                            <a href="/"><img src="{% static 'images/home/logo.png' %}" alt="E-Shop Logo" /></a>
+                        </div>
+                    </div>
+                    <div class="col-sm-8">
+                        <div class="shop-menu pull-right">
+                            <ul class="nav navbar-nav">
+                                {% comment %} <li><a href="/account/"><i class="fa fa-user"></i> Account</a></li> {% endcomment %}
+                                <li><a href="/order/"><i class="fa fa-star"></i> My Order</a></li>
+                                <li><a href="{% url 'wishlist' %}"><i class="fa fa-heart"></i> Wishlist</a></li>
+                                <li><a href="/cart/cart-detail/"><i class="fa fa-shopping-bag"></i> Cart</a></li>
+                                {% if user.is_authenticated %}
+                                    {% if user.is_staff %}
+                                        <li><a href="{% url 'manage_products' %}"><i class="fa fa-cog"></i> Manage Products</a></li>
+                                    {% endif %}
+                                    <li><a href="{% url 'logout' %}"><i class="fa fa-lock"></i> Logout</a></li>
+                                {% else %}
+                                    <li><a href="{% url 'login' %}"><i class="fa fa-lock"></i> Login</a></li>
+                                {% endif %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <div class="header-bottom">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-9">
+                        <div class="navbar-header">
+                            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                                <span class="sr-only">Toggle navigation</span>
+                                <span class="icon-bar"></span>
+                                <span class="icon-bar"></span>
+                                <span class="icon-bar"></span>
+                            </button>
+                        </div>
+                        <div class="mainmenu pull-left">
+                            <ul class="nav navbar-nav collapse navbar-collapse">
+                                <li><a href="/" class="active">Home</a></li>
+                                <li class="dropdown"><a href="#">Shop<i class="fa fa-angle-down"></i></a>
+                                    <ul role="menu" class="sub-menu">
+                                        <li><a href="/account/">Account</a></li> 
+                                        <li><a href="/product/">Products</a></li>
+                                        <li><a href="/product/">Product Details</a></li> 
+                                       
+                                        
+                                    </ul>
+                                </li>  
+                                <li><a href="/contact_us/">Contact</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <form method="get" action="{% url 'search' %}">
+                            <div class="search-container">
+                                <select name="category">
+                                    <option value="">All Categories</option>
+                                    <option value="clothing">Clothing</option>
+                                    <option value="jewellery">Jewellery</option>
+                                    <option value="watches">Watches</option>
+                                    <option value="electronics">Electronics</option>
+                                    <option value="shoes">Shoes</option>
+                                </select>
+                                <input type="text" name="q" id="searchInput" placeholder="Search for products, brands and more" autocomplete="off" />
+                                <button type="submit"><i class="fa fa-search"></i></button>
+                                <div class="autocomplete-suggestions" id="autocompleteSuggestions"></div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    {% block body %}
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3" id="sidebar">
+                <div class="panel panel-default">
+                    <div class="panel-heading">CATEGORY</div>
+                    <ul class="list-group">
+                        <li class="list-group-item">CLOTHING <span class="badge">+</span></li>
+                        <li class="list-group-item">JEWELLERY <span class="badge">+</span></li>
+                        <li class="list-group-item">WATCHES <span class="badge">+</span></li>
+                        <li class="list-group-item">ELECTRONICS <span class="badge">+</span></li>
+                        <li class="list-group-item">SHOES <span class="badge">+</span></li>
+                    </ul>
+                </div>
+                <div class="panel panel-default">
+                    <div class="panel-heading">BRANDS</div>
+                    <ul class="list-group">
+                        <li class="list-group-item">ACNE <span class="badge">(50)</span></li>
+                        <li class="list-group-item">GRUNE ERDE <span class="badge">(56)</span></li>
+                        <li class="list-group-item">ALBIRO <span class="badge">(27)</span></li>
+                        <li class="list-group-item">RONHILL <span class="badge">(32)</span></li>
+                        <li class="list-group-item">ODDMOLLY <span class="badge">(5)</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-9">
+                <div class="features_items">
+                    <h2 class="title text-center">FEATURES ITEMS</h2>
+                    <div class="row">
+                        {% for product in products %}
+                        <div class="col-md-4">
+                            <div class="product-image">
+                                <a href="{% url 'product_detail' product.id %}">
+                                    <img src="{% static 'images/product' %}{{ product.id }}.jpg" alt="{{ product.name }}" class="img-responsive">
+                                </a>
+                            </div>
+                            <div class="product-info">
+                                <a href="{% url 'product_detail' product.id %}" class="product-name">{{ product.name }}</a>
+                                <div class="rating">
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star-o"></i>
+                                    <span>(123 reviews)</span>
+                                </div>
+                                <div class="price">
+                                    ${{ product.price }}
+                                    {% if product.list_price %}
+                                        <span class="list-price">${{ product.list_price }}</span>
+                                        <span class="discount">Save {{ product.discount }}%</span>
+                                    {% endif %}
+                                </div>
+                                <div class="stock-status">In Stock</div>
+                                <div class="delivery-info">FREE delivery by Tomorrow</div>
+                                <div class="action-buttons">
+                                    <a href="{% url 'add_to_cart' product.id %}" class="btn btn-cart">
+                                        <i class="fa fa-shopping-bag"></i> Add to Cart
+                                    </a>
+                                    <a href="{% url 'buy_now' product.id %}" class="btn btn-buy-now">Buy Now</a>
+                                    <a href="{% url 'add_to_wishlist' product.id %}" class="btn btn-wishlist wishlist-btn" data-product-id="{{ product.id }}">
+                                        <i class="fa fa-heart"></i> Add to Wishlist
+                                    </a>
+                                </div>
+                                <div class="options">
+                                    <a href="{% url 'quick_view' product.id %}">Quick View</a> | 
+                                    <a href="{% url 'add_to_compare' product.id %}">Add to Compare</a> | 
+                                    <a href="{% url 'customer_reviews' product.id %}">Customer Reviews</a>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container">
+        <div class="toast" id="wishlistToast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <strong class="mr-auto">Wishlist</strong>
+                <button type="button" class="ml-2 mb-1 close" data-dismiss="toast" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="toast-body">
+                Product added to wishlist!
+            </div>
+        </div>
+    </div>
+    {% endblock %}
+    
+    <footer id="footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-2">
+                        <div class="companyinfo">
+                            <h2><span>e</span>-shopper</h2>
+                            <p>This is E-shopper Company and Brand Please Visit There For More Info</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-7">
+                        <div class="col-sm-3">
+                            <div class="video-gallery text-center">
+                                <a href="#">
+                                    <div class="iframe-img">
+                                        <img src="{% static 'images/home/iframe1.png' %}" alt="" />
+                                    </div>
+                                    <div class="overlay-icon">
+                                        <i class="fa fa-play-circle-o"></i>
+                                    </div>
+                                </a>
+                                <p>Circle of Hands</p>
+                                <h2>24 DEC 2014</h2>
+                            </div>
+                        </div>
+                        <div class="col-sm-3">
+                            <div class="video-gallery text-center">
+                                <a href="#">
+                                    <div class="iframe-img">
+                                        <img src="{% static 'images/home/iframe2.png' %}" alt="" />
+                                    </div>
+                                    <div class="overlay-icon">
+                                        <i class="fa fa-play-circle-o"></i>
+                                    </div>
+                                </a>
+                                <p>Circle of Hands</p>
+                                <h2>24 DEC 2014</h2>
+                            </div>
+                        </div>
+                        <div class="col-sm-3">
+                            <div class="video-gallery text-center">
+                                <a href="#">
+                                    <div class="iframe-img">
+                                        <img src="{% static 'images/home/iframe3.png' %}" alt="" />
+                                    </div>
+                                    <div class="overlay-icon">
+                                        <i class="fa fa-play-circle-o"></i>
+                                    </div>
+                                </a>
+                                <p>Circle of Hands</p>
+                                <h2>24 DEC 2014</h2>
+                            </div>
+                        </div>
+                        <div class="col-sm-3">
+                            <div class="video-gallery text-center">
+                                <a href="#">
+                                    <div class="iframe-img">
+                                        <img src="{% static 'images/home/iframe4.png' %}" alt="" />
+                                    </div>
+                                    <div class="overlay-icon">
+                                        <i class="fa fa-play-circle-o"></i>
+                                    </div>
+                                </a>
+                                <p>Circle of Hands</p>
+                                <h2>24 DEC 2014</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div class="address">
+                            <img src="{% static 'images/home/map.png' %}" alt="" />
+                            <p>505 S Atlantic Ave Virginia Beach, VA (Virginia)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-widget">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-2">
+                        <div class="single-widget">
+                            <h2>Service</h2>
+                            <ul class="nav nav-pills nav-stacked">
+                                <li><a href="#">Online Help</a></li>
+                                <li><a href="#">Contact Us</a></li>
+                                <li><a href="#">Order Status</a></li>
+                                <li><a href="#">Change Location</a></li>
+                                <li><a href="#">FAQ’s</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="single-widget">
+                            <h2>Quick Shop</h2>
+                            <ul class="nav nav-pills nav-stacked">
+                                <li><a href="#">T-Shirt</a></li>
+                                <li><a href="#">Mens</a></li>
+                                <li><a href="#">Womens</a></li>
+                                <li><a href="#">Gift Cards</a></li>
+                                <li><a href="#">Shoes</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="single-widget">
+                            <h2>Policies</h2>
+                            <ul class="nav nav-pills nav-stacked">
+                                <li><a href="#">Terms of Use</a></li>
+                                <li><a href="#">Privacy Policy</a></li>
+                                <li><a href="#">Refund Policy</a></li>
+                                <li><a href="#">Billing System</a></li>
+                                <li><a href="#">Ticket System</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="single-widget">
+                            <h2>About Shopper</h2>
+                            <ul class="nav nav-pills nav-stacked">
+                                <li><a href="#">Company Information</a></li>
+                                <li><a href="#">Careers</a></li>
+                                <li><a href="#">Store Location</a></li>
+                                <li><a href="#">Affiliate Program</a></li>
+                                <li><a href="#">Copyright</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 col-sm-offset-1">
+                        <div class="single-widget">
+                            <h2>Newsletter</h2>
+                            <form action="#" class="searchform">
+                                <input type="text" placeholder="Your email address" />
+                                <button type="submit" class="btn btn-default"><i class="fa fa-arrow-circle-o-right"></i></button>
+                                <p>Get the most recent updates from our site and stay informed...</p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="row">
+                    <p class="pull-left">Copyright © 2025 E-SHOPPER Inc. All rights reserved.</p>
+                    <p class="pull-right">Designed by <span><a target="_blank" href="http://www.themeum.com">Themeum</a></span></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/jquery.js' %}"></script>
+    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'js/jquery.scrollUp.min.js' %}"></script>
+    <script src="{% static 'js/price-range.js' %}"></script>
+    <script src="{% static 'js/jquery.prettyPhoto.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    <script>
+        $(document).ready(function() {
+            $('.wishlist-btn').click(function(e) {
+                e.preventDefault();
+                var productId = $(this).data('product-id');
+                var url = '{% url "add_to_wishlist" 0 %}'.replace('0', productId);
+                
+                $.ajax({
+                    url: url,
+                    type: 'POST',
+                    data: {
+                        'csrfmiddlewaretoken': '{{ csrf_token }}'
+                    },
+                    success: function(response) {
+                        if (response.status === 'success') {
+                            $('#wishlistToast').toast({ delay: 3000 }).toast('show');
+                        } else {
+                            alert('Failed to add to wishlist: ' + response.message);
+                        }
+                    },
+                    error: function() {
+                        alert('An error occurred while adding to wishlist.');
+                    }
+                });
+            });
+
+            // Autocomplete for search bar
+            $('#searchInput').on('input', function() {
+                var query = $(this).val();
+                if (query.length < 2) {
+                    $('#autocompleteSuggestions').hide();
+                    return;
+                }
+                $.ajax({
+                    url: '{% url "search" %}',
+                    data: { q: query, ajax: true },
+                    success: function(data) {
+                        var suggestions = $('#autocompleteSuggestions');
+                        suggestions.empty();
+                        if (data.products && data.products.length > 0) {
+                            data.products.slice(0, 5).forEach(function(product) {
+                                suggestions.append('<div>' + product.name + '</div>');
+                            });
+                            suggestions.show();
+                        } else {
+                            suggestions.hide();
+                        }
+                    }
+                });
+            });
+
+            $('#autocompleteSuggestions').on('click', 'div', function() {
+                $('#searchInput').val($(this).text());
+                $('#autocompleteSuggestions').hide();
+            });
+
+            $(document).click(function(e) {
+                if (!$(e.target).closest('.search-container').length) {
+                    $('#autocompleteSuggestions').hide();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

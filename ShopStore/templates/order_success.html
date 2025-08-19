@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Order Success{% endblock %}
+
+{% block body %}
+<section id="order_success">
+    <div class="container">
+        <div class="breadcrumbs">
+            <ol class="breadcrumb">
+                <li><a href="/">Home</a></li>
+                <li class="active">Order Success</li>
+            </ol>
+        </div>
+
+        <div class="alert alert-success">
+            <h2>Order Placed Successfully!</h2>
+            <p>Thank you for your order. A confirmation email has been sent to your email address.</p>
+        </div>
+
+        <div class="buttons">
+            <a href="/" class="btn btn-primary">Continue Shopping</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+
